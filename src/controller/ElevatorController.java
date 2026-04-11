@@ -8,7 +8,9 @@ import models.Floor;
 import models.InternalPanel;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.TreeMap;
 
 /**
@@ -30,7 +32,7 @@ public class ElevatorController implements ExternalRequestHandler {
     private ElevatorController(ElevatorSelectionStrategy strategy) {
         this.elevators = new ArrayList<>();
         this.floors    = new TreeMap<>();
-        this.strategy  = strategy;
+        this.strategy  = Objects.requireNonNull(strategy, "strategy must not be null");
     }
 
     public static ElevatorController create(ElevatorSelectionStrategy strategy) {
@@ -77,8 +79,8 @@ public class ElevatorController implements ExternalRequestHandler {
     // ── Strategy swap ─────────────────────────────────────────────────────────
 
     public void setStrategy(ElevatorSelectionStrategy strategy) {
-        this.strategy = strategy;
-        System.out.println("  [Controller] Strategy -> " + strategy.getClass().getSimpleName());
+        this.strategy = Objects.requireNonNull(strategy, "strategy must not be null");
+        System.out.println("  [Controller] Strategy -> " + this.strategy.getClass().getSimpleName());
     }
 
     // ── Operator controls ─────────────────────────────────────────────────────
@@ -96,7 +98,7 @@ public class ElevatorController implements ExternalRequestHandler {
     // ── Accessors ─────────────────────────────────────────────────────────────
 
     public Floor            getFloor(int n)     { return floors.get(n); }
-    public List<ElevatorCar> getElevators()     { return elevators; }
+    public List<ElevatorCar> getElevators()     { return Collections.unmodifiableList(elevators); }
 
     public void printStatus() {
         System.out.println("\n──── System Status ────");
