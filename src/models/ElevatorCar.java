@@ -88,6 +88,10 @@ public class ElevatorCar implements SensorObserver {
     }
 
     private void processNext() {
+        if (currentWeight > weightLimit) {
+            System.out.println("  *** [Elevator " + id + "] OVERLOAD: cannot depart until weight <= " + weightLimit + "kg ***");
+            return;
+        }
         // Only start moving if currently idle
         if (state == ElevatorState.MOVING_UP || state == ElevatorState.MOVING_DOWN) return;
 
@@ -154,10 +158,15 @@ public class ElevatorCar implements SensorObserver {
 
             case "WEIGHT_SENSOR":
                 double weight = (double) value;
+                if (weight < 0) {
+                    throw new IllegalArgumentException("Weight reading cannot be negative");
+                }
                 currentWeight = weight;
                 if (weight > weightLimit) {
                     System.out.println("  *** [Elevator " + id + "] OVERLOAD: "
                         + weight + "kg / limit " + weightLimit + "kg — doors held open! ***");
+                } else if (!upQueue.isEmpty() || !downQueue.isEmpty()) {
+                    processNext();
                 }
                 break;
         }

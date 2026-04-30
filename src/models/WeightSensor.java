@@ -27,6 +27,9 @@ public class WeightSensor implements SensorObservable {
 
     /** Simulates a passenger stepping in/out; fires observer notification. */
     public void detectWeight(double weight) {
+        if (weight < 0 || Double.isNaN(weight)) {
+            throw new IllegalArgumentException("Weight must be a non-negative number");
+        }
         this.currentWeight = weight;
         notifyObservers(weight);
     }
@@ -34,7 +37,11 @@ public class WeightSensor implements SensorObservable {
     public double getCurrentWeight() { return currentWeight; }
 
     @Override
-    public void addObserver(SensorObserver o)    { observers.add(o); }
+    public void addObserver(SensorObserver o) {
+        if (o != null && !observers.contains(o)) {
+            observers.add(o);
+        }
+    }
 
     @Override
     public void removeObserver(SensorObserver o) { observers.remove(o); }
