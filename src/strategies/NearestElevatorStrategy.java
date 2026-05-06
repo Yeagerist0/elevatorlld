@@ -26,6 +26,9 @@ public class NearestElevatorStrategy implements ElevatorSelectionStrategy {
     @Override
     public ElevatorCar selectElevator(List<ElevatorCar> elevators,
                                       int requestedFloor, Direction direction) {
+        if (elevators == null || elevators.isEmpty()) {
+            return null;
+        }
         ElevatorCar best   = null;
         int         minScore = Integer.MAX_VALUE;
 

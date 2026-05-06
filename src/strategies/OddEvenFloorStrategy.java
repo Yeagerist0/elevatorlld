@@ -27,6 +27,9 @@ public class OddEvenFloorStrategy implements ElevatorSelectionStrategy {
     @Override
     public ElevatorCar selectElevator(List<ElevatorCar> elevators,
                                       int requestedFloor, Direction direction) {
+        if (elevators == null || elevators.isEmpty()) {
+            return null;
+        }
         boolean wantOdd = (requestedFloor % 2 != 0);
 
         for (ElevatorCar car : elevators) {
