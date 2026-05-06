@@ -49,6 +49,27 @@ public class ElevatorSystemTest {
         ElevatorCar oddFallback = OddEvenFloorStrategy.create().selectElevator(List.of(c1, c2), 3, Direction.UP);
         assert oddFallback == c2 : "Expected fallback to c2 when odd car c1 is unavailable";
 
+        // Empty elevator lists return null safely
+        assert NearestElevatorStrategy.create().selectElevator(List.of(), 1, Direction.UP) == null;
+        assert OddEvenFloorStrategy.create().selectElevator(null, 1, Direction.UP) == null;
+
+        // Overloaded cabin blocks departure until load drops within weight limit
+        ctrl.setElevatorMaintenance(1, false);
+        c1.getWeightSensor().detectWeight(850);
+        c1.addDestination(3);
+        assert c1.getCurrentFloor() == 0 : "Overloaded elevator must not depart";
+        c1.getWeightSensor().detectWeight(600);
+        assert c1.getCurrentFloor() == 3 : "Elevator should depart once load is safe";
+
+        // Negative weight sensor reading is rejected
+        boolean threwNegWeight = false;
+        try {
+            c1.getWeightSensor().detectWeight(-5);
+        } catch (IllegalArgumentException expected) {
+            threwNegWeight = true;
+        }
+        assert threwNegWeight : "Expected IllegalArgumentException on negative weight";
+
         System.out.println("ElevatorSystemTest passed.");
     }
 }
