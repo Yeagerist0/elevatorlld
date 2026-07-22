@@ -35,13 +35,19 @@ public class FloorSensor implements SensorObservable {
     public int getCurrentFloor() { return currentFloor; }
 
     @Override
-    public void addObserver(SensorObserver o)    { observers.add(o); }
+    public void addObserver(SensorObserver o) {
+        if (o != null && !observers.contains(o)) {
+            observers.add(o);
+        }
+    }
 
     @Override
     public void removeObserver(SensorObserver o) { observers.remove(o); }
 
     @Override
     public void notifyObservers(Object value) {
-        for (SensorObserver o : observers) o.onSensorUpdate(TYPE, value);
+        for (SensorObserver o : new ArrayList<>(observers)) {
+            o.onSensorUpdate(TYPE, value);
+        }
     }
 }
