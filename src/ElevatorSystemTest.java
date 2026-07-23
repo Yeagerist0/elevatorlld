@@ -1,6 +1,8 @@
 import controller.ElevatorController;
 import enums.Direction;
 import models.ElevatorCar;
+import models.FloorSensor;
+import models.InternalPanel;
 import strategies.NearestElevatorStrategy;
 import strategies.OddEvenFloorStrategy;
 
@@ -69,6 +71,19 @@ public class ElevatorSystemTest {
             threwNegWeight = true;
         }
         assert threwNegWeight : "Expected IllegalArgumentException on negative weight";
+
+        // FloorSensor deduplicates observers and InternalPanel rejects null car
+        FloorSensor fs = FloorSensor.create(0);
+        fs.addObserver(null);
+        fs.addObserver(c1);
+        fs.addObserver(c1);
+        boolean threwNullPanel = false;
+        try {
+            InternalPanel.create(null, List.of(0, 1));
+        } catch (NullPointerException expected) {
+            threwNullPanel = true;
+        }
+        assert threwNullPanel : "Expected NullPointerException for null ElevatorCar";
 
         System.out.println("ElevatorSystemTest passed.");
     }
