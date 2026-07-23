@@ -6,6 +6,7 @@ import interfaces.InsideButton;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Panel inside the elevator cabin.
@@ -26,6 +27,8 @@ public class InternalPanel {
     private final InsideButton alarmButton;
 
     private InternalPanel(ElevatorCar car, List<Integer> floors) {
+        Objects.requireNonNull(car, "ElevatorCar must not be null");
+        Objects.requireNonNull(floors, "floors must not be null");
         for (int floor : floors) {
             final int f = floor;
             floorButtons.put(floor, new InsideButton() {
