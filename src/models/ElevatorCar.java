@@ -48,6 +48,9 @@ public class ElevatorCar implements SensorObserver {
     }
 
     public static ElevatorCar create(int id, int initialFloor, double weightLimit) {
+        if (weightLimit <= 0) {
+            throw new IllegalArgumentException("weightLimit must be positive");
+        }
         return new ElevatorCar(id, initialFloor, weightLimit);
     }
 
