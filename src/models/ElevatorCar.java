@@ -23,6 +23,7 @@ public class ElevatorCar implements SensorObserver {
     private ElevatorState state;
     private double        currentWeight;
     private final double  weightLimit;
+    private boolean       doorObstructed;
 
     private final FloorSensor  floorSensor;
     private final WeightSensor weightSensor;
@@ -118,8 +119,14 @@ public class ElevatorCar implements SensorObserver {
         System.out.println("  [Elevator " + id + " @ floor " + currentFloor + "] Door OPENED.");
     }
 
+    public void setDoorObstructed(boolean obstructed) {
+        this.doorObstructed = obstructed;
+    }
+
+    public boolean isDoorObstructed() { return doorObstructed; }
+
     public void closeDoor() {
-        if (!isOperational()) return;
+        if (!isOperational() || doorObstructed) return;
         System.out.println("  [Elevator " + id + " @ floor " + currentFloor + "] Door CLOSED.");
     }
 
