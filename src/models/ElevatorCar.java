@@ -96,6 +96,10 @@ public class ElevatorCar implements SensorObserver {
             System.out.println("  *** [Elevator " + id + "] OVERLOAD: cannot depart until weight <= " + weightLimit + "kg ***");
             return;
         }
+        if (doorObstructed) {
+            System.out.println("  *** [Elevator " + id + "] DOOR OBSTRUCTED: cannot depart ***");
+            return;
+        }
         // Only start moving if currently idle
         if (state == ElevatorState.MOVING_UP || state == ElevatorState.MOVING_DOWN) return;
 
