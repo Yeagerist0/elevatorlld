@@ -69,6 +69,7 @@ public class ElevatorCar implements SensorObserver {
     public double         getCurrentWeight() { return currentWeight; }
     public double         getWeightLimit()   { return weightLimit; }
     public boolean        isOperational()    { return state != ElevatorState.UNDER_MAINTENANCE; }
+    public int            countPendingStops(){ return upQueue.size() + downQueue.size(); }
     public InternalPanel  getInternalPanel() { return internalPanel; }
     public FloorSensor    getFloorSensor()   { return floorSensor; }
     public WeightSensor   getWeightSensor()  { return weightSensor; }
