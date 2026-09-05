@@ -135,6 +135,15 @@ public class ElevatorCar implements SensorObserver {
         System.out.println("  [Elevator " + id + " @ floor " + currentFloor + "] Door CLOSED.");
     }
 
+    public void emergencyRecall(int safeFloor) {
+        upQueue.clear();
+        downQueue.clear();
+        doorObstructed = false;
+        if (isOperational()) {
+            addDestination(safeFloor);
+        }
+    }
+
     public void triggerAlarm() {
         System.out.println("  *** ALARM in Elevator " + id + " at floor " + currentFloor + " ***");
     }
