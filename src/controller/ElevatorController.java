@@ -66,6 +66,9 @@ public class ElevatorController implements ExternalRequestHandler {
      */
     @Override
     public void handleExternalRequest(int floor, Direction direction) {
+        if (!floors.containsKey(floor)) {
+            throw new IllegalArgumentException("Unregistered floor: " + floor);
+        }
         ElevatorCar selected = strategy.selectElevator(elevators, floor, direction);
         if (selected == null) {
             System.out.println("  [Controller] No operational elevator available!");
