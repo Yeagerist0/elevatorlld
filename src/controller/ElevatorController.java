@@ -43,6 +43,9 @@ public class ElevatorController implements ExternalRequestHandler {
 
     /** Registers a floor and installs its outside buttons pointing back to this controller. */
     public void addFloor(int floorNumber) {
+        if (floors.containsKey(floorNumber)) {
+            throw new IllegalArgumentException("Floor already registered: " + floorNumber);
+        }
         floors.put(floorNumber, Floor.create(floorNumber, this));
         System.out.println("  Floor " + floorNumber + " added.");
     }
@@ -52,6 +55,12 @@ public class ElevatorController implements ExternalRequestHandler {
      * Must be called after all initial floors are added.
      */
     public void addElevator(ElevatorCar car) {
+        Objects.requireNonNull(car, "car must not be null");
+        for (ElevatorCar existing : elevators) {
+            if (existing.getId() == car.getId()) {
+                throw new IllegalArgumentException("Duplicate elevator id: " + car.getId());
+            }
+        }
         List<Integer> floorNums = new ArrayList<>(floors.keySet());
         InternalPanel panel = InternalPanel.create(car, floorNums);
         car.setInternalPanel(panel);
