@@ -109,6 +109,15 @@ public class ElevatorController implements ExternalRequestHandler {
 
     // ── Accessors ─────────────────────────────────────────────────────────────
 
+    public void emergencyRecallAll(int safeFloor) {
+        if (!floors.containsKey(safeFloor)) {
+            throw new IllegalArgumentException("Invalid safeFloor: " + safeFloor);
+        }
+        for (ElevatorCar car : elevators) {
+            car.emergencyRecall(safeFloor);
+        }
+    }
+
     public Floor            getFloor(int n)     { return floors.get(n); }
     public List<ElevatorCar> getElevators()     { return Collections.unmodifiableList(elevators); }
 
