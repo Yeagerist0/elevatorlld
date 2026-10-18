@@ -118,6 +118,10 @@ public class ElevatorController implements ExternalRequestHandler {
         }
     }
 
+    public long countOperationalElevators() {
+        return elevators.stream().filter(ElevatorCar::isOperational).count();
+    }
+
     public Floor            getFloor(int n)     { return floors.get(n); }
     public List<ElevatorCar> getElevators()     { return Collections.unmodifiableList(elevators); }
 
