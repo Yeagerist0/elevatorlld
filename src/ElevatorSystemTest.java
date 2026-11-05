@@ -85,6 +85,10 @@ public class ElevatorSystemTest {
         }
         assert threwNullPanel : "Expected NullPointerException for null ElevatorCar";
 
+        boolean threwBadLimit = false;
+        try { ElevatorCar.create(9, 0, 0); } catch (IllegalArgumentException e) { threwBadLimit = true; }
+        assert threwBadLimit : "Expected IllegalArgumentException for zero weightLimit";
+
         System.out.println("ElevatorSystemTest passed.");
     }
 }
