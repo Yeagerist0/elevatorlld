@@ -89,6 +89,14 @@ public class ElevatorSystemTest {
         try { ElevatorCar.create(9, 0, 0); } catch (IllegalArgumentException e) { threwBadLimit = true; }
         assert threwBadLimit : "Expected IllegalArgumentException for zero weightLimit";
 
+        c1.setDoorObstructed(true);
+        c1.addDestination(5);
+        assert c1.getCurrentFloor() == 3 : "Obstructed door must block departure";
+        assert c1.countPendingStops() == 1;
+        c1.setDoorObstructed(false);
+        c1.addDestination(5);
+        assert c1.getCurrentFloor() == 5;
+
         System.out.println("ElevatorSystemTest passed.");
     }
 }
