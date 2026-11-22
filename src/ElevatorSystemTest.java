@@ -97,6 +97,12 @@ public class ElevatorSystemTest {
         c1.addDestination(5);
         assert c1.getCurrentFloor() == 5;
 
+        boolean threwBadFloor = false;
+        try { ctrl.handleExternalRequest(99, Direction.UP); } catch (IllegalArgumentException e) { threwBadFloor = true; }
+        assert threwBadFloor : "Expected IllegalArgumentException on unknown floor";
+        ctrl.emergencyRecallAll(0);
+        assert c1.getCurrentFloor() == 0 && c1.countPendingStops() == 0;
+
         System.out.println("ElevatorSystemTest passed.");
     }
 }
