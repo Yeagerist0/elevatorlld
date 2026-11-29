@@ -4,6 +4,7 @@ import models.ElevatorCar;
 import models.FloorSensor;
 import models.InternalPanel;
 import strategies.NearestElevatorStrategy;
+import strategies.DirectionalLookStrategy;
 import strategies.OddEvenFloorStrategy;
 
 import java.util.List;
@@ -102,6 +103,12 @@ public class ElevatorSystemTest {
         assert threwBadFloor : "Expected IllegalArgumentException on unknown floor";
         ctrl.emergencyRecallAll(0);
         assert c1.getCurrentFloor() == 0 && c1.countPendingStops() == 0;
+
+        ctrl.setStrategy(DirectionalLookStrategy.create());
+        assert ctrl.countOperationalElevators() == 2;
+        c2.addDestination(5);
+        ElevatorCar looked = DirectionalLookStrategy.create().selectElevator(List.of(c1, c2), 4, Direction.DOWN);
+        assert looked == c2;
 
         System.out.println("ElevatorSystemTest passed.");
     }
