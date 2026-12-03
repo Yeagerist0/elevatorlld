@@ -110,6 +110,10 @@ public class ElevatorSystemTest {
         ElevatorCar looked = DirectionalLookStrategy.create().selectElevator(List.of(c1, c2), 4, Direction.DOWN);
         assert looked == c2;
 
+        boolean threwDupCar = false;
+        try { ctrl.addElevator(ElevatorCar.create(1, 0, 500)); } catch (IllegalArgumentException e) { threwDupCar = true; }
+        assert threwDupCar : "Expected IllegalArgumentException on duplicate elevator ID";
+
         System.out.println("ElevatorSystemTest passed.");
     }
 }
